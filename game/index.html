@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEILWARD — a survey of the Veil Marches</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud-top">
+    <div class="hud-block">
+      <span class="hud-label">FUEL</span>
+      <div id="fuel-bar"><div id="fuel-fill"></div></div>
+      <span id="fuel-num">100</span>
+    </div>
+    <div class="hud-block"><span id="day-num">DAY 1 / 120</span></div>
+    <div class="hud-block"><span id="data-num">DATA 0</span></div>
+    <div id="objective">Objective: survey the Marches</div>
+  </div>
+
+  <div id="log-panel">
+    <div id="log-head">SURVEY LOG — CUTTER LANTERN</div>
+    <div id="log"></div>
+  </div>
+
+  <div id="banner"></div>
+  <div id="comms"></div>
+  <div id="prompt"></div>
+  <div id="hint">W A S D / arrows — fly · hold E — scan · F — survey · click a world — lay in a course</div>
+
+  <div id="overlay">
+    <div id="overlay-card">
+      <h1 id="ov-title">VEILWARD</h1>
+      <div id="ov-body"></div>
+      <div id="ov-hint"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

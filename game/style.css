@@ -1,0 +1,218 @@
+/* VEILWARD console styling: a survey cutter's chart table — deep space,
+   brass and teal. System fonts only; the game loads nothing external. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #02040a;
+  color: #dfe9ff;
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage {
+  position: relative;
+  width: min(1280px, 100vw, 160vh);
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  background: #04060f;
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(5, 9, 20, 0.88), rgba(5, 9, 20, 0));
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.hud-block { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.hud-label { color: #ffbe5c; }
+
+#fuel-bar {
+  width: 170px;
+  height: 13px;
+  border: 1px solid rgba(160, 190, 235, 0.55);
+  background: rgba(10, 18, 36, 0.8);
+}
+
+#fuel-fill {
+  height: 100%;
+  width: 83%;
+  background: #57e6c9;
+  transition: width 0.2s linear;
+}
+
+#day-num { color: #e8eefc; }
+#data-num { color: #57e6c9; }
+
+#objective {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(214, 226, 250, 0.85);
+  text-align: right;
+  max-width: 430px;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+#log-panel {
+  position: absolute;
+  top: 52px;
+  right: 12px;
+  width: 322px;
+  max-height: 47%;
+  overflow: hidden;
+  background: rgba(6, 11, 24, 0.78);
+  border: 1px solid rgba(120, 160, 220, 0.32);
+  padding: 8px 11px;
+  pointer-events: none;
+}
+
+#log-head {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #ffbe5c;
+  border-bottom: 1px solid rgba(120, 160, 220, 0.3);
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+}
+
+.log-entry {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #cfdcf5;
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(120, 160, 220, 0.12);
+}
+
+.log-day {
+  color: #ffbe5c;
+  font-weight: 700;
+  margin-right: 7px;
+  white-space: nowrap;
+}
+
+#banner {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  right: 336px;
+  text-align: center;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffe9b8;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9), 0 0 42px rgba(255, 190, 92, 0.35);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  padding: 0 60px;
+}
+
+#banner.visible { opacity: 1; }
+
+#comms {
+  position: absolute;
+  bottom: 52px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 15px;
+  color: #a8f0dd;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+  pointer-events: none;
+  padding: 0 90px;
+}
+
+#prompt {
+  position: absolute;
+  bottom: 26px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffe9b8;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+  pointer-events: none;
+}
+
+#hint {
+  position: absolute;
+  left: 12px;
+  bottom: 8px;
+  font-size: 11px;
+  color: rgba(200, 214, 240, 0.55);
+  pointer-events: none;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 5, 14, 0.72);
+}
+
+#overlay.visible { display: flex; }
+
+#overlay-card {
+  max-width: 620px;
+  margin: 0 30px;
+  background: rgba(7, 12, 26, 0.94);
+  border: 1px solid rgba(140, 175, 235, 0.45);
+  padding: 30px 38px;
+  text-align: center;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.7);
+}
+
+#ov-title {
+  margin: 0 0 14px;
+  font-size: 40px;
+  letter-spacing: 0.22em;
+  color: #ffe9b8;
+  font-weight: 700;
+}
+
+#ov-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cfdcf5;
+  text-align: left;
+}
+
+#ov-body b { color: #57e6c9; }
+#ov-body em { color: #ffe9b8; font-style: normal; }
+
+#ov-hint {
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffbe5c;
+}
